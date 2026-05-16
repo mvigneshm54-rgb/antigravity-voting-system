@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote | VoxPopuli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon"><i class="ri-fingerprint-line"></i></div>
+            <span class="brand-text">VoxPopuli</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><i class="ri-home-line"></i> Home</a>
+            <a href="admin.html" class="nav-link"><i class="ri-user-settings-line"></i> Admin Area</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="page-header">
+            <div class="badge">SECURE VOTING PORTAL</div>
+            <h1>Shape the <span class="gradient-text">Future</span></h1>
+            <p>Exercise your democratic right using our highly secure, distributed online voting system.</p>
+        </div>
+
+        <div class="main-grid split-view">
+            <!-- Voting Form -->
+            <div class="glass-card form-container slide-in-bottom">
+                <h2><i class="ri-shield-keyhole-line"></i> Cast Your Vote</h2>
+                <form id="voteForm">
+                    <div class="form-group">
+                        <label for="name">Full Name <span class="asterisk">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-line"></i>
+                            <input type="text" id="name" placeholder="E.g. John Doe" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aadhaar">Aadhaar Number <span class="asterisk">*</span></label>
+                        <div class="input-wrapper">
+                            <i class="ri-id-card-line"></i>
+                            <input type="text" id="aadhaar" pattern="\d{12}" placeholder="12 Digit Identity Number" title="12 digit number required" required autocomplete="off" maxlength="12">
+                        </div>
+                        <div class="input-hint">Your ID is fully encrypted and never shared.</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Candidate <span class="asterisk">*</span></label>
+                        <div class="candidate-options" id="candidatesList">
+                            <!-- Populated heavily by JS -->
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block submit-btn">
+                        <span>Submit Secure Vote</span>
+                        <i class="ri-lock-2-line"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Security Information -->
+            <div class="info-container slide-in-right">
+                <div class="info-card">
+                    <div class="icon-box"><i class="ri-lock-unlock-line"></i></div>
+                    <h3>End-to-End Local Storage</h3>
+                    <p>Your voting data is securely processed directly in your localized storage schema framework.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon-box"><i class="ri-eye-off-line"></i></div>
+                    <h3>Total Anonymity</h3>
+                    <p>We decouple your identity from your vote choice using robust state management algorithms natively.</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon-box"><i class="ri-thunderstorms-line"></i></div>
+                    <h3>JavaScript Edge Engine</h3>
+                    <p>Votes are processed instantaneously using ultra-fast Vanilla JS resulting in exceptional UI performance speeds.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

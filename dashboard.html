@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | VoxPopuli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon"><i class="ri-fingerprint-line"></i></div>
+            <span class="brand-text">VoxPopuli Dashboard</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><i class="ri-file-user-line"></i> Voter View</a>
+            <a href="#" id="logoutBtn" class="nav-link"><i class="ri-logout-box-r-line"></i> End Session</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="dashboard-layout fade-in">
+            <!-- Header Area -->
+            <div class="dashboard-header">
+                <div>
+                    <h2>Command <span class="gradient-text">Center</span></h2>
+                    <p>Manage candidates and monitor real-time electoral statistics.</p>
+                </div>
+                <div class="stat-badge">
+                    <i class="ri-bar-chart-box-line"></i>
+                    <span id="totalVotesCount">0 Returns Processed</span>
+                </div>
+            </div>
+
+            <div class="main-grid dashboard-grid">
+                <!-- Candidate Management (CRUD) -->
+                <div class="glass-card full-width p-0">
+                    <div class="card-header">
+                        <h3><i class="ri-group-line"></i> Candidate Database</h3>
+                        <button class="btn btn-outline small" onclick="document.getElementById('addCandidateModal').classList.add('active')">
+                            <i class="ri-add-line"></i> Register Candidate
+                        </button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Candidate Name</th>
+                                    <th>Affiliation / Party</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidateTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Live Results Visualization -->
+                <div class="glass-card full-width">
+                    <h3><i class="ri-pie-chart-2-line"></i> Live Electoral Heatmap</h3>
+                    <div class="results-container mt-4" id="resultsContainer">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Candidate Modal -->
+        <div id="addCandidateModal" class="modal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h3>Register New Candidate</h3>
+                    <button class="close-modal" onclick="document.getElementById('addCandidateModal').classList.remove('active')"><i class="ri-close-line"></i></button>
+                </div>
+                <form id="addForm">
+                    <div class="form-group">
+                        <label>Candidate Full Name</label>
+                        <input type="text" id="addName" required class="form-control" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>Political Party / Affiliaton</label>
+                        <input type="text" id="addParty" required class="form-control" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-4">Save Candidate</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Edit Candidate Modal -->
+        <div id="editCandidateModal" class="modal">
+            <div class="modal-content glass-card">
+                <div class="modal-header">
+                    <h3>Update Candidate Dossier</h3>
+                    <button class="close-modal" onclick="document.getElementById('editCandidateModal').classList.remove('active')"><i class="ri-close-line"></i></button>
+                </div>
+                <form id="editForm">
+                    <input type="hidden" id="editId">
+                    <div class="form-group">
+                        <label>Candidate Full Name</label>
+                        <input type="text" id="editName" required class="form-control" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>Political Party / Affiliaton</label>
+                        <input type="text" id="editParty" required class="form-control" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block mt-4">Update Details</button>
+                </form>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

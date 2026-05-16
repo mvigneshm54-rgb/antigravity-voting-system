@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | VoxPopuli</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="brand-icon"><i class="ri-fingerprint-line"></i></div>
+            <span class="brand-text">VoxPopuli</span>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="nav-link"><i class="ri-home-line"></i> Home</a>
+            <a href="admin.html" class="nav-link" style="color: white;"><i class="ri-user-settings-line"></i> Admin Area</a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="centered-box slide-in-bottom">
+            <div class="glass-card login-card">
+                <div class="icon-avatar">
+                    <i class="ri-shield-user-fill"></i>
+                </div>
+                <h2>Admin Gateway</h2>
+                <p class="subtitle">Secure access for electoral personnel</p>
+
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="input-wrapper">
+                            <i class="ri-user-settings-line"></i>
+                            <input type="text" id="username" placeholder="Enter admin username" required autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="ri-lock-password-line"></i>
+                            <input type="password" id="password" placeholder="Enter password (admin123)" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block submit-btn mt-4">
+                        <span>Authorize & Enter</span>
+                        <i class="ri-arrow-right-line"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
